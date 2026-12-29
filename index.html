@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0d5d4a" />
+  <meta name="description" content="نور — مساحة هادئة لتنظيم الصلاة وقراءة القرآن والأذكار والتسبيح." />
+  <title>نور | رفيق عبادتك اليومية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="القائمة الرئيسية">
+      <a class="brand" href="#home" data-page-link="home" aria-label="نور - الرئيسية">
+        <span class="brand-mark">ن</span>
+        <span><strong>نــور</strong><small>رفيق عبادتك اليومية</small></span>
+      </a>
+      <div class="sidebar-label">القائمة الرئيسية</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span> الرئيسية</button>
+        <button class="nav-item" data-page="prayers"><span class="nav-icon">◷</span> مواقيت الصلاة</button>
+        <button class="nav-item" data-page="mushaf"><span class="nav-icon">۞</span> المصحف الشريف</button>
+        <button class="nav-item" data-page="tasbeeh"><span class="nav-icon">◉</span> السبحة الإلكترونية</button>
+        <button class="nav-item" data-page="adhkar"><span class="nav-icon">❀</span> الأذكار</button>
+        <button class="nav-item" data-page="tracker"><span class="nav-icon">✓</span> متابعة الصلوات</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-verse"><span class="ornament">۞</span><p>﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p><small>سورة الرعد · ٢٨</small></div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span> الحساب والإعدادات</button>
+        <div class="sidebar-foot"><span class="tiny-dot"></span> مساحة للسكينة والطمأنينة</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">ن</span><strong>نور</strong></div>
+        <div class="breadcrumb"><span>الرئيسية</span><span class="crumb-sep">/</span><strong id="page-heading">لوحة اليوم</strong></div>
+        <div class="top-actions">
+          <div class="date-pill"><span>☼</span><span id="top-date">...</span></div>
+          <button class="icon-btn" id="theme-toggle" aria-label="تبديل المظهر" title="تبديل المظهر">☾</button>
+          <button class="profile-chip" data-page="settings"><span class="avatar" id="header-avatar">ز</span><span id="header-name">زائر نور</span><span class="chevron">⌄</span></button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-section active" id="page-home">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ</p>
+              <h1>يومك مع <span>نور</span></h1>
+              <p class="muted welcome-sub">خطوة هادئة تقرّبك من الطمأنينة، وذكرٌ يضيء يومك.</p>
+            </div>
+            <div class="hijri-card"><span class="hijri-icon">☪</span><div><small>التاريخ الهجري</small><strong id="hijri-date">جارٍ التحميل</strong></div></div>
+          </div>
+
+          <div class="hero-grid">
+            <article class="next-prayer-card">
+              <div class="hero-pattern"></div>
+              <div class="hero-card-top"><span class="tag-light"><i></i> مواقيت اليوم</span><span class="hero-location" id="hero-location">القاهرة، مصر</span></div>
+              <div class="next-prayer-content">
+                <div><p class="hero-caption">الصلاة القادمة</p><h2 id="next-prayer-name">الفجر</h2><p class="hero-time" id="next-prayer-time">--:--</p></div>
+                <div class="countdown-wrap"><span>الوقت المتبقي</span><strong id="countdown">--:--:--</strong><small>حتى موعد الصلاة</small></div>
+              </div>
+              <div class="hero-card-bottom"><span id="prayer-api-status">يتم جلب المواقيت من موقعك</span><button class="hero-link" data-page="prayers">عرض المواقيت <b>←</b></button></div>
+            </article>
+            <article class="daily-verse-card">
+              <div class="verse-head"><span class="verse-symbol">۞</span><span>آية اليوم</span><span class="verse-line"></span></div>
+              <p class="daily-verse-text" id="daily-verse-text">جارٍ جلب آية من المصحف الشريف...</p>
+              <div class="verse-foot"><span id="daily-verse-ref">من القرآن الكريم</span><button class="round-play" id="play-daily-verse" title="استماع للآية" aria-label="استماع للآية">▶</button></div>
+            </article>
+          </div>
+
+          <div class="section-heading"><div><p class="eyebrow">عبادتك اليوم</p><h2>صلواتك في أوقاتها</h2></div><button class="text-link" data-page="tracker">متابعة اليوم <span>←</span></button></div>
+          <div class="prayer-strip" id="home-prayer-strip">
+            <div class="prayer-mini loading-mini">جارٍ تحميل المواقيت…</div>
+          </div>
+
+          <div class="home-lower-grid">
+            <article class="panel tracker-summary">
+              <div class="panel-head"><div><span class="panel-kicker">إنجازك اليومي</span><h3>متابعة الصلوات</h3></div><span class="panel-icon">✓</span></div>
+              <div class="progress-row"><div class="progress-ring" id="home-progress-ring"><div><strong id="home-prayer-count">٠/٥</strong><small>صلوات</small></div></div><div class="progress-copy"><strong id="home-progress-label">بداية طيبة</strong><p id="home-progress-text">سجّل صلواتك التي أتممتها اليوم.</p><button class="small-outline" data-page="tracker">افتح المتابعة</button></div></div>
+            </article>
+            <article class="panel quick-actions-panel">
+              <div class="panel-head"><div><span class="panel-kicker">ابدأ الآن</span><h3>مسارات الخير</h3></div><span class="panel-icon">✧</span></div>
+              <div class="quick-actions">
+                <button class="quick-action" data-page="mushaf"><span class="quick-icon quran-icon">۞</span><span><b>اقرأ القرآن</b><small>تابع من حيث وصلت</small></span><i>←</i></button>
+                <button class="quick-action" data-page="tasbeeh"><span class="quick-icon tas-icon">◉</span><span><b>سبّح الآن</b><small>لحظات من الذكر</small></span><i>←</i></button>
+                <button class="quick-action" data-page="adhkar"><span class="quick-icon adh-icon">❀</span><span><b>الأذكار اليومية</b><small>حصن يومك بالذكر</small></span><i>←</i></button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-section" id="page-prayers">
+          <div class="page-intro"><p class="eyebrow">على موعد مع السكينة</p><h1>مواقيت <span>الصلاة</span></h1><p class="muted">تابع مواقيت الصلاة وفق موقعك وطريقة الحساب التي تختارها.</p></div>
+          <div class="prayer-page-top">
+            <div class="panel location-panel"><div class="panel-head"><div><span class="panel-kicker">موقعك الحالي</span><h3 id="location-title">القاهرة، مصر</h3></div><span class="panel-icon">⌖</span></div><p class="muted" id="location-description">يمكنك استخدام موقع الجهاز أو إدخال مدينة يدويًا.</p><div class="location-actions"><button class="primary-btn" id="use-location">⌖ تحديد موقعي</button><button class="small-outline" id="refresh-prayers">تحديث المواقيت ↻</button></div><div class="manual-location"><input id="manual-city" type="text" placeholder="اكتب المدينة أو العنوان" aria-label="المدينة أو العنوان"><button id="set-manual-city" class="small-outline">تطبيق</button></div></div>
+            <div class="panel prayer-method-panel"><div class="panel-head"><div><span class="panel-kicker">إعدادات المواقيت</span><h3>طريقة الحساب</h3></div><span class="panel-icon">☼</span></div><label class="field-label" for="calculation-method">اختر طريقة الحساب</label><select id="calculation-method"><option value="5">الهيئة المصرية العامة للمساحة</option><option value="3">رابطة العالم الإسلامي</option><option value="4">أم القرى - مكة المكرمة</option><option value="2">الجمعية الإسلامية لأمريكا الشمالية</option><option value="1">جامعة العلوم الإسلامية - كراتشي</option><option value="12">اتحاد المنظمات الإسلامية في فرنسا</option><option value="13">ديانت - تركيا</option></select><p class="fine-print">قد تختلف المواقيت دقائق عن إعلان المسجد المحلي.</p></div>
+          </div>
+          <div class="section-heading"><div><p class="eyebrow">مواعيد اليوم</p><h2 id="prayer-date-heading">الصلوات الخمس</h2></div><span class="date-badge" id="prayer-page-date">اليوم</span></div>
+          <div class="prayer-list-grid" id="prayer-list-grid"><div class="panel loading-panel">جارٍ جلب مواقيت الصلاة…</div></div>
+          <div class="note-panel"><span>✦</span><p>احرص على مراجعة توقيت المسجد القريب منك عند وجود اختلاف في طريقة الحساب أو التوقيت المحلي.</p></div>
+        </section>
+
+        <section class="page-section" id="page-mushaf">
+          <div class="page-intro mushaf-intro"><div><p class="eyebrow">كلام الله نورٌ للقلوب</p><h1>المصحف <span>الشريف</span></h1><p class="muted">تصفّح صفحات القرآن الكريم واستمع إلى التلاوة.</p></div><div class="last-read-pill">آخر قراءة <b id="last-read-label">صفحة ١</b></div></div>
+          <div class="mushaf-toolbar panel"><div class="toolbar-group"><label for="surah-select">السورة</label><select id="surah-select"><option>جارٍ التحميل…</option></select></div><div class="toolbar-group"><label for="juz-select">الجزء</label><select id="juz-select"><option value="1">الجزء ١</option></select></div><div class="toolbar-group page-jump"><label for="page-jump-input">رقم الصفحة</label><div class="jump-control"><input id="page-jump-input" type="number" min="1" max="604" value="1"><button id="jump-page">اذهب</button></div></div><button id="bookmark-page" class="bookmark-btn">☆ <span>حفظ علامة</span></button></div>
+          <div class="mushaf-layout">
+            <article class="mushaf-page-wrap"><div class="mushaf-page" id="mushaf-page"><div class="page-loader">اضغط على «المصحف» لتحميل صفحات القرآن من المصدر الموثوق.</div></div><div class="page-controls"><button id="prev-page" class="page-arrow" aria-label="الصفحة السابقة">→ السابقة</button><span id="page-counter">صفحة ١ من ٦٠٤</span><button id="next-page" class="page-arrow" aria-label="الصفحة التالية">التالية ←</button></div></article>
+            <aside class="mushaf-side"><div class="panel audio-panel"><div class="panel-head"><div><span class="panel-kicker">أنصت بقلبك</span><h3>استماع القرآن</h3></div><span class="panel-icon">♫</span></div><label class="field-label" for="audio-surah-select">اختر السورة</label><select id="audio-surah-select"><option value="1">الفاتحة</option></select><label class="field-label" for="reciter-select">القارئ</label><select id="reciter-select"><option value="ar.alafasy">مشاري العفاسي</option></select><div class="audio-actions"><button id="play-surah" class="primary-btn audio-play">▶ تشغيل السورة</button><button id="prev-surah" class="audio-skip" aria-label="السورة السابقة">↶</button><button id="next-surah" class="audio-skip" aria-label="السورة التالية">↷</button></div><div class="audio-now" id="audio-now">لم يبدأ التشغيل بعد</div><div class="volume-row"><span>مستوى الصوت</span><input id="audio-volume" type="range" min="0" max="1" step="0.05" value="0.85"></div><audio id="quran-audio" preload="none"></audio><p class="fine-print">التلاوة تُحمّل عند التشغيل من مكتبة القرآن الصوتية.</p></div>
+            <div class="panel bookmarks-panel"><div class="panel-head"><div><span class="panel-kicker">مواضعك المحفوظة</span><h3>علاماتك المرجعية</h3></div><span class="panel-icon">☆</span></div><div id="bookmarks-list" class="bookmarks-list"><p class="muted empty-state">لا توجد علامات محفوظة بعد.</p></div></div></aside>
+          </div>
+          <div class="source-note">النص القرآني من Al Quran Cloud بترميز عثماني، مع الاحتفاظ بتوزيع الآيات على أرقام الصفحات. هذا العرض النصي ليس صورًا ضوئية لصفحات مصحف مطبوع.</div>
+        </section>
+
+        <section class="page-section" id="page-tasbeeh">
+          <div class="page-intro centered-intro"><p class="eyebrow">اذكر الله في كل حين</p><h1>السبحة <span>الإلكترونية</span></h1><p class="muted">اجعل لسانك رطبًا بذكر الله، خطوة بعد خطوة.</p></div>
+          <div class="tasbeeh-layout"><div class="tasbeeh-card panel"><div class="tasbeeh-topline"><span class="tag-soft">سبحة نور</span><button id="reset-tasbeeh" class="reset-link">إعادة التصفير ↻</button></div><div class="beads-stage"><div class="beads-halo"></div><div class="bead-orbit" id="bead-orbit" aria-hidden="true"></div><button class="tasbeeh-center" id="tasbeeh-count-button" aria-label="اضغط للتسبيح"><span class="tasbeeh-count" id="tasbeeh-count">٠</span><small>اضغط للتسبيح</small><span class="center-flower">✦</span></button></div><div class="tasbeeh-bottom"><div><span class="panel-kicker">الذكر الحالي</span><strong id="current-dhikr-label">سبحان الله</strong></div><div class="goal-progress"><div class="goal-numbers"><span>التقدم نحو الهدف</span><b id="goal-counter">٠ / ٣٣</b></div><div class="progress-track"><span id="goal-progress-fill"></span></div></div></div><div class="tasbeeh-controls"><button class="primary-btn big-tasbeeh-btn" id="tasbeeh-increment">سبّح <span>＋</span></button><label class="sound-toggle"><input type="checkbox" id="tasbeeh-sound" checked><span class="toggle-ui"></span> صوت النقرة</label></div></div>
+            <div class="tasbeeh-options"><div class="panel"><div class="panel-head"><div><span class="panel-kicker">اختر ما تذكر به</span><h3>الأذكار</h3></div><span class="panel-icon">✧</span></div><div class="dhikr-options" id="dhikr-options"><button class="dhikr-option selected" data-dhikr="سبحان الله">سبحان الله</button><button class="dhikr-option" data-dhikr="الحمد لله">الحمد لله</button><button class="dhikr-option" data-dhikr="الله أكبر">الله أكبر</button><button class="dhikr-option" data-dhikr="لا إله إلا الله">لا إله إلا الله</button><button class="dhikr-option" data-dhikr="أستغفر الله">أستغفر الله</button><button class="dhikr-option" data-dhikr="اللهم صل وسلم على نبينا محمد">الصلاة على النبي ﷺ</button></div></div><div class="panel goal-panel"><div class="panel-head"><div><span class="panel-kicker">وردك من الذكر</span><h3>حدد هدفك</h3></div><span class="panel-icon">◎</span></div><div class="goal-presets"><button data-goal="33" class="goal-preset active">٣٣</button><button data-goal="100" class="goal-preset">١٠٠</button><button data-goal="1000" class="goal-preset">١٠٠٠</button></div><label class="field-label" for="custom-goal">أو اكتب هدفًا خاصًا</label><div class="custom-goal"><input id="custom-goal" type="number" min="1" max="100000" placeholder="مثال: ٥٠"><button id="set-custom-goal" class="small-outline">تطبيق</button></div><p class="fine-print">يُحفظ عدّادك تلقائيًا على هذا الجهاز.</p></div></div></div>
+        </section>
+
+        <section class="page-section" id="page-adhkar">
+          <div class="page-intro"><p class="eyebrow">طمأنينةٌ تتجدد</p><h1>الأذكار <span>والأدعية</span></h1><p class="muted">مجموعة مختارة من الأذكار المأثورة والأدعية القرآنية.</p></div>
+          <div class="adhkar-categories" id="adhkar-categories"><button class="category-chip active" data-category="morning">أذكار الصباح</button><button class="category-chip" data-category="evening">أذكار المساء</button><button class="category-chip" data-category="after">بعد الصلاة</button><button class="category-chip" data-category="sleep">أذكار النوم</button><button class="category-chip" data-category="wake">الاستيقاظ</button><button class="category-chip" data-category="home">الدخول والخروج</button><button class="category-chip" data-category="dua">أدعية من القرآن والسنة</button><button class="category-chip" data-category="all">أذكار متنوعة</button></div>
+          <div class="adhkar-toolbar"><div><span class="panel-kicker">مكتبة الأذكار</span><h2 id="adhkar-category-title">أذكار الصباح</h2></div><span class="adhkar-count" id="adhkar-count-label">— أذكار</span></div>
+          <div class="adhkar-grid" id="adhkar-grid"><div class="panel loading-panel">جارٍ تجهيز الأذكار…</div></div>
+          <div class="source-note">تم اختيار النصوص من كتاب «حصن المسلم من أذكار الكتاب والسنة» ومصادر الحديث المذكورة بجوار الذكر. راجع المصدر قبل اعتماد أي إضافة جديدة إلى المكتبة.</div>
+        </section>
+
+        <section class="page-section" id="page-tracker">
+          <div class="page-intro"><p class="eyebrow">كل خطوة تُحسب</p><h1>متابعة <span>الصلوات</span></h1><p class="muted">سجّل ما أتممته من صلوات اليوم، وتابع تقدّمك بهدوء.</p></div>
+          <div class="tracker-overview"><div class="panel tracker-main-card"><div class="panel-head"><div><span class="panel-kicker">إنجاز اليوم</span><h3 id="tracker-date-title">صلوات اليوم</h3></div><span class="panel-icon">✓</span></div><div class="tracker-big-progress"><div class="progress-ring large-ring" id="tracker-progress-ring"><div><strong id="tracker-main-count">٠ / ٥</strong><small>تمت</small></div></div><div><h2 id="tracker-encouragement">كل صلاة نور</h2><p class="muted" id="tracker-encouragement-text">ابدأ بتسجيل الصلاة التي أتممتها.</p></div></div></div><div class="panel weekly-card"><div class="panel-head"><div><span class="panel-kicker">نظرة سريعة</span><h3>آخر ٧ أيام</h3></div><span class="panel-icon">▥</span></div><div class="week-bars" id="week-bars"></div><p class="fine-print" id="week-summary">يتم تحديث الملخص مع تسجيل الصلوات.</p></div></div>
+          <div class="section-heading"><div><p class="eyebrow">سجل اليوم</p><h2>الصلوات الخمس</h2></div><span class="date-badge" id="tracker-date-badge">اليوم</span></div><div class="tracker-prayer-list" id="tracker-prayer-list"></div>
+          <div class="panel monthly-summary"><div><span class="panel-kicker">متابعة الشهر</span><h3>ملخص الشهر الحالي</h3><p class="muted">عدد الصلوات التي سجّلتها خلال هذا الشهر.</p></div><div class="month-stat"><strong id="month-total">٠</strong><span>صلاة مكتملة</span></div></div>
+          <p class="gentle-note">هذه المتابعة أداة شخصية للتذكير والتنظيم، وليست حكمًا على التزامك. يمكنك البدء من جديد في أي وقت.</p>
+        </section>
+
+        <section class="page-section" id="page-settings">
+          <div class="page-intro"><p class="eyebrow">مساحتك الخاصة</p><h1>الحساب <span>والإعدادات</span></h1><p class="muted">خصص تجربة نور واحفظ تفضيلاتك.</p></div>
+          <div class="settings-layout"><div class="panel profile-settings"><div class="panel-head"><div><span class="panel-kicker">الملف الشخصي</span><h3>بياناتك</h3></div><span class="panel-icon">♙</span></div><div class="profile-form"><label class="field-label" for="display-name">الاسم الظاهر</label><input id="display-name" type="text" placeholder="اكتب اسمك"><button id="save-profile" class="primary-btn">حفظ الاسم</button></div><div class="auth-divider"><span>تسجيل الدخول والمزامنة</span></div><div id="auth-status" class="auth-status">أنت تستخدم نور كزائر. بياناتك محفوظة على هذا الجهاز فقط.</div><div class="auth-form"><label class="field-label" for="auth-email">البريد الإلكتروني</label><input id="auth-email" type="email" placeholder="name@example.com"><label class="field-label" for="auth-password">كلمة المرور</label><input id="auth-password" type="password" placeholder="٦ أحرف على الأقل"><div class="auth-actions"><button id="email-signin" class="small-outline">دخول</button><button id="email-signup" class="primary-btn">إنشاء حساب</button></div><button id="reset-password" class="text-link auth-reset">نسيت كلمة المرور؟</button></div><div class="social-auth"><button id="google-signin" class="social-btn">G &nbsp; المتابعة باستخدام Google</button><button id="facebook-signin" class="social-btn">f &nbsp; المتابعة باستخدام Facebook</button></div><button id="signout" class="signout-btn hidden">تسجيل الخروج</button><p class="fine-print">تسجيل الدخول السحابي يتطلب إعداد Firebase الخاص بمالك الموقع. راجع ملف README.</p></div>
+            <div class="settings-right"><div class="panel appearance-settings"><div class="panel-head"><div><span class="panel-kicker">المظهر</span><h3>راحة عينيك</h3></div><span class="panel-icon">☾</span></div><div class="setting-row"><div><b>الوضع الداكن</b><small>تغيير ألوان الواجهة</small></div><label class="switch"><input type="checkbox" id="dark-mode-switch"><span></span></label></div></div><div class="panel location-settings"><div class="panel-head"><div><span class="panel-kicker">الموقع والمواقيت</span><h3>إعدادات الصلاة</h3></div><span class="panel-icon">⌖</span></div><div class="setting-row"><div><b>المدينة الحالية</b><small id="settings-city-label">القاهرة، مصر</small></div><button class="small-outline" data-page="prayers">تعديل</button></div><div class="setting-row"><div><b>طريقة الحساب</b><small>إعدادات مواقيت الصلاة</small></div><button class="small-outline" id="settings-method-shortcut">تغيير</button></div></div><div class="panel notifications-settings"><div class="panel-head"><div><span class="panel-kicker">التذكير</span><h3>تنبيهات الصلاة</h3></div><span class="panel-icon">♢</span></div><p class="muted">فعّل إشعارات المتصفح للتنبيه أثناء فتح الموقع.</p><button id="enable-notifications" class="primary-btn">تفعيل الإشعارات</button><p class="fine-print">الإشعارات تعمل عندما يكون الموقع مفتوحًا؛ لا يوجد تنبيه مضمون بعد إغلاق المتصفح.</p></div></div></div>
+          <div class="about-noor"><span class="brand-mark small-mark">ن</span><div><b>نور</b><small>رفيق عبادتك اليومية</small></div><span class="about-version">نسخة أولية قابلة للتطوير</span></div>
+        </section>
+      </div>
+
+      <footer class="site-footer"><span>المطور_يوسف طارق اسماعيل<span id="footer-year"></span></span><span>اللهم اجعل القرآن ربيع قلوبنا</span></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="التنقل على الهاتف">
+    <button class="mobile-nav-item active" data-page="home"><span>⌂</span><small>الرئيسية</small></button>
+    <button class="mobile-nav-item" data-page="prayers"><span>◷</span><small>الصلاة</small></button>
+    <button class="mobile-nav-item" data-page="mushaf"><span class="mobile-quran">۞</span><small>المصحف</small></button>
+    <button class="mobile-nav-item" data-page="tasbeeh"><span>◉</span><small>التسبيح</small></button>
+    <button class="mobile-nav-item" data-page="adhkar"><span>❀</span><small>الأذكار</small></button>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="firebase-config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
